@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- Root document: the operations console uses local assets only. -->
+<!-- Render html markup for the surrounding interface. -->
+<html lang="en">
+<!-- Render head markup for the surrounding interface. -->
+<head>
+  <!-- UTF-8 supports currencies and punctuation; viewport enables mobile layout. -->
+  <!-- Declare document encoding or responsive viewport behavior. -->
+  <meta charset="utf-8">
+  <!-- Declare document encoding or responsive viewport behavior. -->
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <!-- Render title markup for the surrounding interface. -->
+  <title>Tomato | Dispatch Control</title>
+  <!-- Load the local stylesheet. -->
+  <link rel="stylesheet" href="/static/console.css">
+  <!-- Load the local console script after parsing the document. -->
+  <script src="/static/console.js" defer></script>
+<!-- Close the head element opened above. -->
+</head>
+<!-- Render body markup for the surrounding interface. -->
+<body>
+  <!-- Navigation anchors keep every tool reachable without another page load. -->
+  <!-- Create a navigation link to the specified destination. -->
+  <aside class="sidebar">
+    <!-- Create a navigation link to the specified destination. -->
+    <a class="brand" href="#"><span class="logo">t.</span> tomato<span class="brand-dot">.</span></a>
+    <!-- Render div markup for the surrounding interface. -->
+    <div class="workspace">DISPATCH CONTROL</div>
+    <!-- Render nav markup for the surrounding interface. -->
+    <nav>
+      <!-- Create a navigation link to the specified destination. -->
+      <a href="#overview">Overview</a>
+      <!-- Create a navigation link to the specified destination. -->
+      <a href="#delivery">Live delivery</a>
+      <!-- Create a navigation link to the specified destination. -->
+      <a href="#replay">Dispatch replay</a>
+      <!-- Create a navigation link to the specified destination. -->
+      <a href="#recovery">Recovery lab</a>
+      <!-- Create a navigation link to the specified destination. -->
+      <a href="/docs" target="_blank" rel="noopener">API documentation ↗</a>
+    <!-- Close the nav element opened above. -->
+    </nav>
+    <!-- Create the visible or dynamic DOM targets health-light, health-text used by the console script. -->
+    <div class="side-foot"><span class="light" id="health-light"></span><span id="health-text">Connecting…</span></div>
+    <!-- Render small markup for the surrounding interface. -->
+    <small>Evaluation workspace<br>Synthetic orders only</small>
+  <!-- Close the aside element opened above. -->
+  </aside>
+  <!-- All numbers below are updated by the local backend, not hard-coded. -->
+  <!-- Create the visible or dynamic DOM targets overview used by the console script. -->
+  <main id="overview">
+    <!-- Render header markup for the surrounding interface. -->
+    <header class="page-head">
+      <!-- Render div markup for the surrounding interface. -->
+      <div><p class="eyebrow">Operations / Hyderabad</p><h1>Dispatch control</h1><p>Follow a delivery, inspect the decision, and test dispatch recovery.</p></div>
+      <!-- Create the visible or dynamic DOM targets refresh used by the console script. -->
+      <button class="secondary" id="refresh">Refresh metrics</button>
+    <!-- Close the header element opened above. -->
+    </header>
+    <!-- Render section markup for the surrounding interface. -->
+    <section class="metric-grid" aria-label="Live service metrics">
+      <!-- Create the visible or dynamic DOM targets online used by the console script. -->
+      <article class="metric"><span>Online riders</span><strong id="online">—</strong><small>Fresh location within 60s</small></article>
+      <!-- Create the visible or dynamic DOM targets active used by the console script. -->
+      <article class="metric"><span>Open offers</span><strong id="active">—</strong><small>Capacity reserved</small></article>
+      <!-- Create the visible or dynamic DOM targets due, oldest used by the console script. -->
+      <article class="metric"><span>Due dispatch jobs</span><strong id="due">—</strong><small id="oldest">Waiting for metrics</small></article>
+      <!-- Create the visible or dynamic DOM targets p95, errors used by the console script. -->
+      <article class="metric"><span>API latency · p95</span><strong id="p95">—</strong><small id="errors">Recent API responses</small></article>
+    <!-- Close the section element opened above. -->
+    </section>
+    <!-- This section uses the same HTTP API as the evaluation tests. -->
+    <!-- Create the visible or dynamic DOM targets delivery, state used by the console script. -->
+    <div class="section-heading" id="delivery"><div><h2>Live delivery</h2><p>One guided order through the real dispatch queue.</p></div><span class="status" id="state">Demo ready</span></div>
+    <!-- Render div markup for the surrounding interface. -->
+    <div class="delivery-grid">
+      <!-- Render section markup for the surrounding interface. -->
+      <section class="panel">
+        <!-- Create the visible or dynamic DOM targets eta used by the console script. -->
+        <div class="panel-head"><div><div class="eyebrow">SCHEMATIC TRACKING</div><h3>Kitchen to customer</h3></div><div class="arrival"><small>Estimated arrival</small><strong id="eta">—</strong></div></div>
+        <!-- The map is a visualization of sample coordinates, not street navigation. -->
+        <!-- Draw the schematic route or map geometry with the declared coordinates and colors. -->
+        <svg class="map" viewBox="0 0 620 320" role="img" aria-label="Schematic map showing rider position relative to pickup and delivery">
+          <!-- Create the visible or dynamic DOM targets streets used by the console script. -->
+          <defs><pattern id="streets" width="105" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(-17)"><rect width="105" height="70" fill="#e8e9e1"/><path d="M0 0H105V70H0Z" stroke="#fdfdf9" stroke-width="8" fill="none"/><path d="M45 0V70" stroke="#f8f7ef" stroke-width="3"/></pattern></defs>
+          <!-- Draw the schematic route or map geometry with the declared coordinates and colors. -->
+          <rect width="620" height="320" fill="url(#streets)"/>
+          <!-- Draw the schematic route or map geometry with the declared coordinates and colors. -->
+          <path d="M0 44L130 4 164 95 29 139Z M365 248L510 205 554 320H398Z" fill="#cee0c5"/>
+          <!-- Draw the schematic route or map geometry with the declared coordinates and colors. -->
+          <path d="M252 -10Q395 125 335 222T350 370" stroke="#b6d7dd" stroke-width="33" fill="none"/>
+          <!-- Draw the schematic route or map geometry with the declared coordinates and colors. -->
+          <path d="M0 285L620 43" stroke="#fff" stroke-width="25"/>
+          <!-- Draw the schematic route or map geometry with the declared coordinates and colors. -->
+          <path d="M100 241L520 66" stroke="#496b56" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 7"/>
+          <!-- Draw the schematic route or map geometry with the declared coordinates and colors. -->
+          <g fill="#263e34"><circle cx="100" cy="241" r="10"/><circle cx="520" cy="66" r="10"/><rect x="47" y="258" width="106" height="32" rx="8"/><rect x="457" y="15" width="126" height="32" rx="8"/></g>
+          <!-- Draw the schematic route or map geometry with the declared coordinates and colors. -->
+          <g fill="white" font-size="15" text-anchor="middle"><text x="100" y="279">Kitchen</text><text x="520" y="36">Customer</text></g>
+          <!-- Create the visible or dynamic DOM targets bike used by the console script. -->
+          <g id="bike" visibility="hidden" style="transform:translate(100px,241px)"><circle r="29" fill="#ee5d47" opacity=".24"/><circle r="17" fill="#d9412a" stroke="white" stroke-width="3"/><path d="M-10 -1L10 -7 0 10 -2 2Z" fill="white"/></g>
+        <!-- Close the svg element opened above. -->
+        </svg>
+        <!-- Create the visible or dynamic DOM targets answer used by the console script. -->
+        <div class="panel-body support"><h3>Order support</h3><div class="button-row"><button class="ask secondary" disabled>Where is my order?</button><button class="ask secondary" disabled>Why is it late?</button></div><p id="answer" aria-live="polite">Start a delivery to ask about its current status.</p></div>
+      <!-- Close the section element opened above. -->
+      </section>
+      <!-- Render section markup for the surrounding interface. -->
+      <section class="panel panel-body progress">
+        <!-- Create the visible or dynamic DOM targets ref used by the console script. -->
+        <small id="ref">Guided demo · Mock payment</small>
+        <!-- Render div markup for the surrounding interface. -->
+        <div class="order-title"><h3>Vegetable biryani</h3><b>₹299</b></div>
+        <!-- Ordered status labels are kept in lifecycle order. -->
+        <!-- Create the visible or dynamic DOM targets steps used by the console script. -->
+        <ol id="steps"><li>Order placed</li><li>Payment verified</li><li>Kitchen accepted</li><li>Ready for pickup</li><li>Rider assigned</li><li>Out for delivery</li><li>Delivered</li></ol>
+        <!-- Create the visible or dynamic DOM targets go, info used by the console script. -->
+        <button id="go">Start delivery demo</button><p id="info" aria-live="polite">No real payment occurs. GPS movement is accelerated.</p>
+      <!-- Close the section element opened above. -->
+      </section>
+    <!-- Close the div element opened above. -->
+    </div>
+    <!-- Audit data comes from the transactional replay endpoint. -->
+    <!-- Create the visible or dynamic DOM targets replay, replay-refresh used by the console script. -->
+    <div class="section-heading" id="replay"><div><h2>Dispatch replay</h2><p>Inspect recorded evidence behind a rider assignment.</p></div><button class="secondary" id="replay-refresh" disabled>Reload history</button></div>
+    <!-- Render section markup for the surrounding interface. -->
+    <section class="panel replay-layout">
+      <!-- Create the visible or dynamic DOM targets history-list used by the console script. -->
+      <div class="event-side"><div class="eyebrow">ORDER HISTORY</div><div id="history-list" class="event-list"><p>Start a delivery to capture events.</p></div></div>
+      <!-- Create the visible or dynamic DOM targets event-detail used by the console script. -->
+      <div class="event-detail"><div id="event-detail"><h3>No event selected</h3><p>Select an event to see its recorded details. Assignment events include distance, capacity, and rejection reasons.</p></div></div>
+    <!-- Close the section element opened above. -->
+    </section>
+    <!-- Lab is separate from the live database; outcomes are computed at runtime. -->
+    <!-- Create the visible or dynamic DOM targets recovery, lab-run used by the console script. -->
+    <div class="section-heading" id="recovery"><div><h2>Recovery lab</h2><p>100 ready orders, 60 riders, 10 riders go offline before acceptance.</p></div><button id="lab-run">Run recovery scenario</button></div>
+    <!-- Render section markup for the surrounding interface. -->
+    <section class="panel panel-body">
+      <!-- Create the visible or dynamic DOM targets lab-stats used by the console script. -->
+      <div class="lab-grid" id="lab-stats"><div><small>Offers before failure</small><strong>—</strong></div><div><small>Offers recovered</small><strong>—</strong></div><div><small>Offers after recovery</small><strong>—</strong></div><div><small>Duplicate offers</small><strong>—</strong></div></div>
+      <!-- Create the visible or dynamic DOM targets lab-result used by the console script. -->
+      <p id="lab-result" aria-live="polite">Run the isolated scenario. No active delivery will be changed.</p>
+      <!-- Create the visible or dynamic DOM targets lab-chart, before-bar, before-label, after-bar, after-label used by the console script. -->
+      <div id="lab-chart" hidden><div class="bar-row"><span>Before sign-off</span><div class="bar-track"><i id="before-bar"></i></div><b id="before-label"></b></div><div class="bar-row"><span>After recovery</span><div class="bar-track"><i id="after-bar"></i></div><b id="after-label"></b></div></div>
+      <!-- Create the visible or dynamic DOM targets lab-select-wrap, lab-order, lab-detail used by the console script. -->
+      <div class="lab-select" id="lab-select-wrap" hidden><label for="lab-order">Inspect affected order</label><select id="lab-order"></select><div id="lab-detail"></div></div>
+    <!-- Close the section element opened above. -->
+    </section>
+    <!-- Render footer markup for the surrounding interface. -->
+    <footer>ETA is a heuristic, not live traffic navigation. Recovery covers unaccepted offers; accepted deliveries require operator handling.</footer>
+  <!-- Close the main element opened above. -->
+  </main>
+<!-- Close the body element opened above. -->
+</body>
+<!-- Close the html element opened above. -->
+</html>

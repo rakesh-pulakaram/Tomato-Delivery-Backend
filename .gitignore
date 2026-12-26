@@ -1,0 +1,10 @@
+# Exclude this local environment, cache or generated database from version control.
+.venv/
+# Exclude this local environment, cache or generated database from version control.
+.env
+# Exclude this local environment, cache or generated database from version control.
+*.db*
+# Exclude this local environment, cache or generated database from version control.
+__pycache__/
+# Exclude this local environment, cache or generated database from version control.
+*.pyc

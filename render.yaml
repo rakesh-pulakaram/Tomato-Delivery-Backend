@@ -1,0 +1,46 @@
+# Configure databases for the deployment or workflow.
+databases:
+  # Configure name for the deployment or workflow.
+  - name: tomato-db
+    # Configure plan for the deployment or workflow.
+    plan: free
+    # Configure ipAllowList for the deployment or workflow.
+    ipAllowList: []
+# Configure services for the deployment or workflow.
+services:
+  # Configure type for the deployment or workflow.
+  - type: web
+    # Configure name for the deployment or workflow.
+    name: tomato-delivery-desk
+    # Configure runtime for the deployment or workflow.
+    runtime: python
+    # Configure plan for the deployment or workflow.
+    plan: free
+    # Configure buildCommand for the deployment or workflow.
+    buildCommand: pip install -r requirements.txt
+    # Configure startCommand for the deployment or workflow.
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --workers 1
+    # Configure healthCheckPath for the deployment or workflow.
+    healthCheckPath: /health
+    # Configure envVars for the deployment or workflow.
+    envVars:
+      # Configure key for the deployment or workflow.
+      - key: DATABASE_URL
+        # Configure fromDatabase for the deployment or workflow.
+        fromDatabase:
+          # Configure name for the deployment or workflow.
+          name: tomato-db
+          # Configure property for the deployment or workflow.
+          property: connectionString
+      # Configure key for the deployment or workflow.
+      - key: JWT_SECRET
+        # Configure generateValue for the deployment or workflow.
+        generateValue: true
+      # Configure key for the deployment or workflow.
+      - key: ENABLE_EVAL
+        # Configure value for the deployment or workflow.
+        value: "true"
+      # Configure key for the deployment or workflow.
+      - key: WEBHOOK_SECRET
+        # Configure value for the deployment or workflow.
+        value: whsec_aiopen_r2_test

@@ -1,0 +1,48 @@
+TOMATO V3 — FINAL VERIFICATION
+Environment: Linux, Python 3.12.16, SQLite, Node, local loopback HTTP.
+These observations are from V3; they do not reuse V2's results.
+
+Original contract and concurrency — PASS
+  200 delivered, 100 riders, 13.56s; no duplicate wins
+  300 delivered, 100 riders, 20.23s; no duplicate wins
+  Authentication, idempotency, payment signatures/replay, lifecycle transitions,
+  timeout, race (20 concurrent attempts; one winner), support, ETA,
+  offline tracking, SSE and cancellation.
+
+Extended scenarios — PASS
+  Validation, ownership, admin, conflicting key, rate limit.
+  Parallel capacity, paired drops, cancellation release.
+  Surge expansion with normal-radius control.
+  Actual 30-second expiry and nearest-to-next reassignment.
+
+V3 audit and failure handling — PASS
+  Replay candidate evidence, pagination cursor, ownership, decline, sign-off,
+  reassignment, ETA, persisted history.
+  100-order isolated recovery: 100 before and after, 20 affected and recovered,
+  zero duplicate open offers, max 2 reservations per rider (capacity 2).
+  Admin-only operational metrics and demo gating.
+  Concurrent accept versus decline: exactly one committed mutation.
+  Forced transaction rollback does not persist an audit event.
+
+Real Uvicorn loopback HTTP — PASS
+  Health, Swagger, evaluation actors, independently signed webhook, dispatch,
+  ETA, active SSE movement, support and delivery.
+  HTML, CSS, JavaScript, OpenAPI, metrics, recovery: all returned HTTP 200.
+  Unique HTML IDs and all referenced JavaScript IDs exist.
+  Python compile and JavaScript syntax checks passed.
+
+Frontend handler smoke test — PASS
+  Node DOM stand-in + real HTTP: guided checkout, persisted replay, support,
+  isolated recovery and selected recovery order rendering.
+  This is not a browser or visual layout test.
+
+Not verified on this revision
+  Chromium browser test could not start: this workspace's Chromium launcher
+  has no actual browser binary. browser_test.py is included and expanded to
+  check replay, recovery and responsive widths. Windows CI includes that test.
+  Windows execution, PostgreSQL, public hosting, and private company
+  evaluation tests were not available in this workspace.
+  Local timings are observations only, not a production 50,000-orders/day claim.
+
+Notes: FastAPI TestClient emits a dependency deprecation warning about httpx.
+The integration assertions passed. Keep the pinned dependencies for the challenge.

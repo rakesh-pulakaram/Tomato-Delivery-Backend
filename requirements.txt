@@ -1,0 +1,14 @@
+# Pin fastapi to the stated version for reproducible installation.
+fastapi==0.141.1
+# Pin uvicorn to the stated version for reproducible installation.
+uvicorn==0.52.1
+# Pin pydantic to the stated version for reproducible installation.
+pydantic==2.13.4
+# Pin PyJWT to the stated version for reproducible installation.
+PyJWT==2.13.0
+# Pin httpx to the stated version for reproducible installation.
+httpx==0.28.1
+# Pin python-dotenv to the stated version for reproducible installation.
+python-dotenv==1.2.2
+# Pin psycopg[binary,pool] to the stated version for reproducible installation.
+psycopg[binary,pool]==3.3.11

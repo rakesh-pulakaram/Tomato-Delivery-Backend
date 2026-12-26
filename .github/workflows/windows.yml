@@ -1,0 +1,94 @@
+# Set the workflow display name.
+name: Windows delivery smoke test
+# Run only when manually dispatched; pushes do not trigger it.
+on: workflow_dispatch
+# Configure or execute the Windows CI step shown below.
+permissions:
+  # Grant only read access to repository contents.
+  contents: read
+# Configure or execute the Windows CI step shown below.
+jobs:
+  # Configure or execute the Windows CI step shown below.
+  windows:
+    # Execute the verification on a Windows runner.
+    runs-on: windows-latest
+    # Bound the job duration so a stuck test cannot run indefinitely.
+    timeout-minutes: 12
+    # Configure or execute the Windows CI step shown below.
+    steps:
+      # Use the specified GitHub Action to prepare the runner.
+      - uses: actions/checkout@v4
+      # Use the specified GitHub Action to prepare the runner.
+      - uses: actions/setup-python@v5
+        # Configure or execute the Windows CI step shown below.
+        with:
+          # Match the documented Python runtime version.
+          python-version: '3.12'
+      # Name this independently reported CI verification step.
+      - name: Start the packaged launcher and verify routes
+        # Configure or execute the Windows CI step shown below.
+        shell: pwsh
+        # Run the shown command or script during this workflow step.
+        run: |
+          # Configure or execute the Windows CI step shown below.
+          $env:TOMATO_NO_BROWSER='1'
+          # Configure or execute the Windows CI step shown below.
+          $process=Start-Process cmd.exe -ArgumentList '/c start.bat' -PassThru
+          # Configure or execute the Windows CI step shown below.
+          try {
+            # Configure or execute the Windows CI step shown below.
+            $ready=$false
+            # Configure or execute the Windows CI step shown below.
+            for ($i=0; $i -lt 120; $i++) {
+              # Configure or execute the Windows CI step shown below.
+              if ($process.HasExited) { throw "Launcher exited" }
+              # Configure or execute the Windows CI step shown below.
+              try {
+                # Configure or execute the Windows CI step shown below.
+                $health=Invoke-RestMethod http://127.0.0.1:8000/health -TimeoutSec 2
+                # Configure or execute the Windows CI step shown below.
+                if ($health.ok) { $ready=$true; break }
+              # Configure or execute the Windows CI step shown below.
+              } catch { Start-Sleep -Seconds 2 }
+            # Configure or execute the Windows CI step shown below.
+            }
+            # Configure or execute the Windows CI step shown below.
+            if (!$ready) { throw "Server did not start" }
+            # Configure or execute the Windows CI step shown below.
+            foreach ($path in @('/','/docs','/openapi.json')) {
+              # Configure or execute the Windows CI step shown below.
+              $response=Invoke-WebRequest "http://127.0.0.1:8000$path"
+              # Configure or execute the Windows CI step shown below.
+              if ($response.StatusCode -ne 200) { throw "Failed $path" }
+            # Configure or execute the Windows CI step shown below.
+            }
+          # Configure or execute the Windows CI step shown below.
+          } finally {
+            # Configure or execute the Windows CI step shown below.
+            if (!$process.HasExited) { taskkill.exe /PID $process.Id /T /F }
+          # Configure or execute the Windows CI step shown below.
+          }
+      # Name this independently reported CI verification step.
+      - name: Windows simulation
+        # Run the shown command or script during this workflow step.
+        run: .venv\Scripts\python.exe simulate.py 300
+      # Name this independently reported CI verification step.
+      - name: Windows edge cases
+        # Run the shown command or script during this workflow step.
+        run: .venv\Scripts\python.exe extended.py
+      # Name this independently reported CI verification step.
+      - name: Windows replay and recovery
+        # Run the shown command or script during this workflow step.
+        run: .venv\Scripts\python.exe test_v3.py
+      # Name this independently reported CI verification step.
+      - name: Install browser test dependencies
+        # Run the shown command or script during this workflow step.
+        run: |
+          # Configure or execute the Windows CI step shown below.
+          .venv\Scripts\python.exe -m pip install playwright
+          # Configure or execute the Windows CI step shown below.
+          .venv\Scripts\python.exe -m playwright install chromium
+      # Name this independently reported CI verification step.
+      - name: Windows browser smoke
+        # Run the shown command or script during this workflow step.
+        run: .venv\Scripts\python.exe browser_test.py

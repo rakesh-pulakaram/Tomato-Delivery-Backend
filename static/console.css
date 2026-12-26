@@ -1,0 +1,190 @@
+/* Visual system: warm paper, deep green navigation, tomato-red primary actions. */
+/* Style :root using the listed layout, spacing, typography and color properties. */
+:root{
+  /* Define reusable theme color tokens used in later styles. */
+  --paper:#f5f4ef; --panel:#fff; --ink:#20322a; --muted:#6a776e;
+  /* Define reusable theme color tokens used in later styles. */
+  --line:#e4e8e0; --green:#285540; --red:#ce422c; --soft:#eaf3e9;
+/* Close this stylesheet declaration block. */
+}
+/* Box sizing includes padding in declared widths, preventing overflow. */
+/* Style * using the listed layout, spacing, typography and color properties. */
+*{box-sizing:border-box}
+/* Style html using the listed layout, spacing, typography and color properties. */
+html{scroll-behavior:smooth}
+/* Style body using the listed layout, spacing, typography and color properties. */
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif}
+/* Style a using the listed layout, spacing, typography and color properties. */
+a{color:inherit;text-decoration:none}
+/* Style button,select using the listed layout, spacing, typography and color properties. */
+button,select{font:inherit}
+/* Style button using the listed layout, spacing, typography and color properties. */
+button{border:0;border-radius:9px;padding:11px 17px;background:var(--red);font-weight:650;color:white;cursor:pointer}
+/* Style button:hover using the listed layout, spacing, typography and color properties. */
+button:hover{filter:brightness(.94)}
+/* Style button:disabled using the listed layout, spacing, typography and color properties. */
+button:disabled{opacity:.47;cursor:not-allowed}
+/* Style button:focus-visible,a:focus-visible,select:focus-visible using the listed layout, spacing, typography and color properties. */
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #db9d48;outline-offset:3px}
+/* Style .secondary using the listed layout, spacing, typography and color properties. */
+.secondary{background:white;color:var(--ink);border:1px solid #d5ddd4}
+/* Style p using the listed layout, spacing, typography and color properties. */
+p{margin:5px 0;color:var(--muted)}
+/* Style h1,h2,h3 using the listed layout, spacing, typography and color properties. */
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.035em}
+/* Style small using the listed layout, spacing, typography and color properties. */
+small{color:var(--muted)}
+/* Fixed desktop sidebar, compact navigation on smaller screens. */
+/* Style .sidebar using the listed layout, spacing, typography and color properties. */
+.sidebar{width:224px;position:fixed;inset:0 auto 0 0;padding:28px 20px;background:#17372d;color:#edf4eb;display:flex;flex-direction:column;gap:16px}
+/* Style .brand using the listed layout, spacing, typography and color properties. */
+.brand{display:flex;align-items:center;gap:8px;font-size:27px;font-weight:750;letter-spacing:-1.8px}
+/* Style .logo using the listed layout, spacing, typography and color properties. */
+.logo{background:#df553b;border-radius:10px;display:grid;place-items:center;width:34px;height:34px;font-size:24px;line-height:1;color:#fff}
+/* Style .brand-dot using the listed layout, spacing, typography and color properties. */
+.brand-dot{color:#ff896b;margin-left:-8px}
+/* Style .workspace using the listed layout, spacing, typography and color properties. */
+.workspace{font-size:10px;letter-spacing:1.7px;color:#adc3b5;margin:18px 0 0;font-weight:700}
+/* Style nav using the listed layout, spacing, typography and color properties. */
+nav{display:flex;flex-direction:column;gap:5px}
+/* Style nav a using the listed layout, spacing, typography and color properties. */
+nav a{padding:12px;border-radius:8px;color:#d2e2d6}
+/* Style nav a:hover using the listed layout, spacing, typography and color properties. */
+nav a:hover{background:#2b5042;color:white}
+/* Style .side-foot using the listed layout, spacing, typography and color properties. */
+.side-foot{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:13px}
+/* Style .light using the listed layout, spacing, typography and color properties. */
+.light{height:8px;width:8px;border-radius:50%;background:#a9a9a0}
+/* Style .light.good using the listed layout, spacing, typography and color properties. */
+.light.good{background:#80d498;box-shadow:0 0 0 4px #356348}
+/* Style .sidebar small using the listed layout, spacing, typography and color properties. */
+.sidebar small{line-height:1.6;color:#aec6b8;font-size:12px}
+/* Use available horizontal space while maintaining readable line lengths. */
+/* Style main using the listed layout, spacing, typography and color properties. */
+main{max-width:1500px;margin-left:224px;padding:34px clamp(16px,3vw,42px) 24px}
+/* Style .page-head,.section-heading,.panel-head,.order-title using the listed layout, spacing, typography and color properties. */
+.page-head,.section-heading,.panel-head,.order-title{display:flex;align-items:center;justify-content:space-between;gap:14px}
+/* Style .page-head using the listed layout, spacing, typography and color properties. */
+.page-head{margin-bottom:25px}
+/* Style .eyebrow using the listed layout, spacing, typography and color properties. */
+.eyebrow{font-size:11px;color:#6d8072;letter-spacing:1.15px;text-transform:uppercase;font-weight:710}
+/* Style h1 using the listed layout, spacing, typography and color properties. */
+h1{font-size:clamp(31px,3.6vw,45px)}
+/* Style h2 using the listed layout, spacing, typography and color properties. */
+h2{font-size:27px}
+/* Style h3 using the listed layout, spacing, typography and color properties. */
+h3{font-size:20px}
+/* Style .metric-grid,.lab-grid using the listed layout, spacing, typography and color properties. */
+.metric-grid,.lab-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+/* Style .metric,.panel using the listed layout, spacing, typography and color properties. */
+.metric,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 8px #143b2510}
+/* Style .metric using the listed layout, spacing, typography and color properties. */
+.metric{padding:17px 18px;min-width:0}
+/* Style .metric span,.metric small using the listed layout, spacing, typography and color properties. */
+.metric span,.metric small{display:block;color:var(--muted);font-size:12px}
+/* Style .metric strong,.lab-grid strong using the listed layout, spacing, typography and color properties. */
+.metric strong,.lab-grid strong{display:block;margin:7px 0 1px;font-size:30px;letter-spacing:-1.3px;font-variant-numeric:tabular-nums}
+/* Style .section-heading using the listed layout, spacing, typography and color properties. */
+.section-heading{margin:32px 0 14px;scroll-margin-top:12px}
+/* Style .status using the listed layout, spacing, typography and color properties. */
+.status{background:var(--soft);color:var(--green);border:1px solid #d0e5d1;border-radius:20px;padding:7px 13px;font-size:13px;white-space:nowrap;font-weight:640}
+/* Style .delivery-grid using the listed layout, spacing, typography and color properties. */
+.delivery-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(265px,1fr);gap:14px}
+/* Style .panel using the listed layout, spacing, typography and color properties. */
+.panel{min-width:0;overflow:hidden}
+/* Style .panel-head,.panel-body using the listed layout, spacing, typography and color properties. */
+.panel-head,.panel-body{padding:20px}
+/* Style .arrival using the listed layout, spacing, typography and color properties. */
+.arrival{text-align:right;white-space:nowrap}
+/* Style .arrival strong using the listed layout, spacing, typography and color properties. */
+.arrival strong{display:block;font-size:26px;letter-spacing:-1px}
+/* Style .map using the listed layout, spacing, typography and color properties. */
+.map{width:100%;display:block;background:#e5e9dc}
+/* Style #bike using the listed layout, spacing, typography and color properties. */
+#bike{transition:transform 1s linear}
+/* Style .button-row using the listed layout, spacing, typography and color properties. */
+.button-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+/* Style .support p using the listed layout, spacing, typography and color properties. */
+.support p{min-height:23px}
+/* Style .progress using the listed layout, spacing, typography and color properties. */
+.progress{display:flex;flex-direction:column}
+/* Style .order-title using the listed layout, spacing, typography and color properties. */
+.order-title{margin:12px 0 0}
+/* Style #steps using the listed layout, spacing, typography and color properties. */
+#steps{list-style:none;padding:0;margin:16px 0 24px}
+/* Style #steps li using the listed layout, spacing, typography and color properties. */
+#steps li{display:flex;align-items:center;gap:12px;padding:9px 0;color:#79847d;font-size:14px}
+/* Style #steps li:before using the listed layout, spacing, typography and color properties. */
+#steps li:before{content:"";flex:0 0 13px;height:13px;border:2px solid #c9d2c9;border-radius:50%}
+/* Style #steps li.done using the listed layout, spacing, typography and color properties. */
+#steps li.done{font-weight:650;color:var(--green)}
+/* Style #steps li.done:before using the listed layout, spacing, typography and color properties. */
+#steps li.done:before{background:#238557;border-color:#238557;box-shadow:inset 0 0 0 3px white}
+/* Style #go using the listed layout, spacing, typography and color properties. */
+#go{margin-top:auto}
+/* Style #info using the listed layout, spacing, typography and color properties. */
+#info{font-size:13px;margin-top:12px}
+/* Timeline controls expose the selected event without dumping raw JSON. */
+/* Style .replay-layout using the listed layout, spacing, typography and color properties. */
+.replay-layout{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,1.8fr)}
+/* Style .event-side using the listed layout, spacing, typography and color properties. */
+.event-side{border-right:1px solid var(--line);padding:18px}
+/* Style .event-detail using the listed layout, spacing, typography and color properties. */
+.event-detail{padding:22px;min-width:0}
+/* Style .event-list using the listed layout, spacing, typography and color properties. */
+.event-list{max-height:360px;overflow:auto;margin-top:10px;display:grid;gap:5px}
+/* Style .event-button using the listed layout, spacing, typography and color properties. */
+.event-button{text-align:left;background:#f5f6f2;color:var(--ink);border:1px solid transparent;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;padding:9px 10px}
+/* Style .event-button span using the listed layout, spacing, typography and color properties. */
+.event-button span{font-weight:500}
+/* Style .event-button[aria-pressed="true"] using the listed layout, spacing, typography and color properties. */
+.event-button[aria-pressed="true"]{background:var(--soft);border-color:#a4cbaa;color:#224a34}
+/* Style .event-button small using the listed layout, spacing, typography and color properties. */
+.event-button small{white-space:nowrap;font-size:11px}
+/* Style .details using the listed layout, spacing, typography and color properties. */
+.details{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}
+/* Style .pill using the listed layout, spacing, typography and color properties. */
+.pill{padding:5px 9px;border-radius:6px;background:#f2f3ee;font-size:12px}
+/* Style .table-scroll using the listed layout, spacing, typography and color properties. */
+.table-scroll{overflow-x:auto}
+/* Style table using the listed layout, spacing, typography and color properties. */
+table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
+/* Style th,td using the listed layout, spacing, typography and color properties. */
+th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line)}
+/* Style th using the listed layout, spacing, typography and color properties. */
+th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+/* Style .selected using the listed layout, spacing, typography and color properties. */
+.selected{color:#227843;font-weight:700}
+/* Style .lab-grid>div using the listed layout, spacing, typography and color properties. */
+.lab-grid>div{background:#f4f6f0;border-radius:10px;padding:13px}
+/* Style .lab-grid small using the listed layout, spacing, typography and color properties. */
+.lab-grid small{font-size:12px}
+/* Style #lab-result using the listed layout, spacing, typography and color properties. */
+#lab-result{margin:17px 0}
+/* Style .bar-row using the listed layout, spacing, typography and color properties. */
+.bar-row{display:grid;grid-template-columns:130px 1fr 35px;gap:12px;align-items:center;font-size:13px;margin:12px 0}
+/* Style .bar-track using the listed layout, spacing, typography and color properties. */
+.bar-track{height:11px;background:#e9ede7;border-radius:20px;overflow:hidden}
+/* Style .bar-track i using the listed layout, spacing, typography and color properties. */
+.bar-track i{display:block;background:#367d51;height:100%;border-radius:20px}
+/* Style .lab-select using the listed layout, spacing, typography and color properties. */
+.lab-select{border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+/* Style .lab-select label using the listed layout, spacing, typography and color properties. */
+.lab-select label{font-weight:650;margin-right:10px}
+/* Style select using the listed layout, spacing, typography and color properties. */
+select{border:1px solid var(--line);border-radius:7px;padding:8px;background:white;color:var(--ink)}
+/* Style #lab-detail using the listed layout, spacing, typography and color properties. */
+#lab-detail{margin-top:14px}
+/* Style .lab-event using the listed layout, spacing, typography and color properties. */
+.lab-event{border-left:3px solid #85b68a;padding:4px 0 10px 13px;margin:12px 0}
+/* Style footer using the listed layout, spacing, typography and color properties. */
+footer{margin:22px 0 3px;font-size:12px;color:var(--muted)}
+/* Style [hidden] using the listed layout, spacing, typography and color properties. */
+[hidden]{display:none!important}
+/* Reflow columns at useful breakpoints instead of squeezing text. */
+/* Apply the contained layout adjustments only at the stated small-screen breakpoint. */
+@media(max-width:1050px){.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Apply the contained layout adjustments only at the stated small-screen breakpoint. */
+@media(max-width:800px){.sidebar{position:static;width:auto;padding:13px 16px;gap:8px}.workspace,.side-foot,.sidebar small{display:none}nav{flex-direction:row;flex-wrap:wrap;gap:3px}nav a{padding:7px;font-size:12px}.brand{font-size:23px}main{margin:0;padding:22px 14px}.delivery-grid,.replay-layout{grid-template-columns:1fr}.event-side{border-right:0;border-bottom:1px solid var(--line)}.event-list{max-height:200px}}
+/* Apply the contained layout adjustments only at the stated small-screen breakpoint. */
+@media(max-width:480px){.page-head,.section-heading{align-items:flex-start;flex-wrap:wrap}.metric{padding:13px}.panel-head,.panel-body,.event-detail{padding:15px}.bar-row{grid-template-columns:99px 1fr 25px;gap:6px}.lab-select label{display:block;margin-bottom:7px}}
